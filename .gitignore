@@ -1,0 +1,16 @@
+# Ignore virtual environment directories / 가상 환경 디렉토리 무시
+venv/
+env/
+
+# Ignore Python compiled files / Python 컴파일된 파일 무시
+__pycache__/
+*.pyc
+
+# Ignore Node.js dependencies / Node.js 의존성 무시
+node_modules/
+
+# Ignore OS generated files / OS 생성 파일 무시
+.DS_Store
+
+# Ignore environment variables file / 환경 변수 파일 무시
+.env

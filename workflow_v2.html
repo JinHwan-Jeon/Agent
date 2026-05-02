@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>바이브코딩 워크플로우 v2</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <link href="data:text/css,body{font-family:&#39;AppleSDGothicNeo&#39;,&#39;Helvetica Neue&#39;,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;line-height:1.7;color:#222}h1{border-bottom:3px solid #2a4d8f;padding-bottom:8px;margin-top:48px}h2{border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:32px}h3{margin-top:24px}table{border-collapse:collapse;margin:16px 0;width:100%}th,td{border:1px solid #ccc;padding:8px 12px}th{background:#f5f7fa}code{background:#f5f7fa;padding:2px 6px;border-radius:3px}pre{background:#f5f7fa;padding:12px;border-radius:6px;overflow-x:auto}blockquote{border-left:4px solid #2a4d8f;padding-left:16px;color:#555;margin:16px 0}hr{border:none;border-top:1px dashed #aaa;margin:32px 0}" rel="stylesheet" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">바이브코딩 워크플로우 v2</h1>
+</header>
+<h1 id="바이브코딩-워크플로우-v2">바이브코딩 워크플로우 v2</h1>
+<blockquote>
+<p>모임의 핵심 진행 베이스. 바이브코더가 모임 동안 거치는 11단계
+(0~11)와 각 단계의 산출 문서를 정의. 이 문서는 모임장이 자주 갱신. 회원
+공유 시 PDF 변환.</p>
+</blockquote>
+<hr />
+<h2 id="대원칙-모든-단계-공통">대원칙 (모든 단계 공통)</h2>
+<ol type="1">
+<li><strong>AI 답변은 필수 검토.</strong> 그럴듯해 보여도 틀릴 수 있음.
+돌려보고 의도와 일치하는지 확인.</li>
+<li><strong>모든 내용을 문서로 기록.</strong> 조사 / 설계 / 구현 / 업무
+단위 / 환경설정 / 트러블슈팅 모두.</li>
+<li><strong>AI에 통제권을 넘기지 않는다.</strong>
+<ul>
+<li>❌ “프로젝트 이렇고 기능 이래. 잘 모르니 너가 알아서 다 만들고
+검토받아.”</li>
+<li>✅ “프로젝트 이렇고 기능 이래. 단계별 업무 프로세스부터 만들어. 그
+안의 상세 프로세스는 하나씩 너가 작성, 내가 검토.”</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="왜-모든-것을-문서화해야-하는가">왜 모든 것을 문서화해야 하는가
+★</h2>
+<blockquote>
+<p><strong>대화 세션이 변경되거나 환경 변화에 따라 AI는 응답이
+달라진다.</strong></p>
+<p>하지만 산출물이 명확히 있다면 해당 산출물을 참조해 <strong>항상
+동일한 퀄리티로 수행이 가능</strong>해진다. 또한 본인도 문서를 통해
+<strong>프로젝트 현황을 한눈에 확인</strong>할 수 있어, AI에게 모든
+주도권을 준 상태가 아닌 <strong>본인이 주인으로 수행</strong>이
+가능하다.</p>
+</blockquote>
+<p>이게 바이브코딩의 본질이다. 문서 없이 시작하면 한 달 뒤에 본인도 못
+알아본다.</p>
+<hr />
+<h2 id="명명-규칙-권장">명명 규칙 (권장)</h2>
+<ul>
+<li><strong>파일·폴더명은 모두 영어 소문자.</strong> 한글 파일명은 일부
+OS·도구·CLI 환경에서 오류 발생 가능.</li>
+<li>공백 X. 하이픈(<code>-</code>) 또는 언더바(<code>_</code>)
+사용.</li>
+<li>관습: <code>README.md</code> / <code>CLAUDE.md</code> /
+<code>.gitignore</code> 만 대문자·점 시작 등 관습 유지. 그 외는 모두
+소문자.</li>
+</ul>
+<hr />
+<h2 id="단계-한눈에">단계 한눈에</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>단계</th>
+<th>산출 문서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>프로젝트 셋업</td>
+<td>폴더 구조 + agent 레퍼런스</td>
+</tr>
+<tr>
+<td>1</td>
+<td>기획</td>
+<td><code>docs/research/plan.md</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>환경 준비</td>
+<td><code>docs/design/architecture.md</code> +
+<code>docs/setup/installation.md</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>AI 작업 규칙</td>
+<td><code>docs/rules/rules.md</code> +
+<code>docs/rules/context.md</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>업무 프로세스 분해 ⭐</td>
+<td><code>docs/task.md</code> (big task + sub-task)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>구현</td>
+<td>완료 시 → <code>docs/history/task-archive.md</code> 이관 +
+<code>context.md</code> 갱신</td>
+</tr>
+<tr>
+<td>6</td>
+<td>트러블슈팅</td>
+<td><code>docs/history/incident.md</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>버전 관리 (Git/GitHub)</td>
+<td><code>README.md</code> + <code>.gitignore</code> +
+<code>docs/setup/git-convention.md</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>테스트</td>
+<td><code>docs/setup/test-checklist.md</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>배포</td>
+<td><code>docs/setup/deploy.md</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>공유 + 피드백 루프</td>
+<td><code>docs/research/feedback.md</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>회고 + 다음 단계</td>
+<td><code>docs/history/retrospective.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="통합-예시-퀀트-체험-프로젝트">통합 예시 — 퀀트 체험
+프로젝트</h2>
+<p>이 문서 전반에 같은 예시가 등장.</p>
+<blockquote>
+<p><strong>목적:</strong> 과거 주식 종목 및 분봉·일봉 등 주가 데이터를
+수집해 AI를 통해 퀀트 시스템을 체험할 수 있게 함.
+<strong>사용자:</strong> 주식과 AI에 관심이 있는 사람.</p>
+</blockquote>
+<hr />
+<h1 id="단계-0-프로젝트-셋업">단계 0 — 프로젝트 셋업</h1>
+<blockquote>
+<p><strong>“폴더부터 만들고, 문서 구조부터 잡는다.”</strong></p>
+</blockquote>
+<h2 id="작업">작업</h2>
+<ul>
+<li>프로젝트 폴더 생성 (예: <code>~/project/quant-study/</code>)</li>
+<li>AI agent 호출 (Cursor / Claude Code / VSCode + Gemini 등)</li>
+<li><strong><code>docs/</code> 폴더 + 카테고리 하위 폴더</strong>
+만들기</li>
+<li>agent 레퍼런스 파일 (도구별 형식)</li>
+</ul>
+<h2 id="폴더-구조-예시-본인-프로젝트에-맞게-조정-가능">폴더 구조 (예시 —
+본인 프로젝트에 맞게 조정 가능)</h2>
+<pre><code>quant-study/
+├── README.md                ← 프로젝트 한 줄 소개 + 실행 방법 (단계 7)
+├── .gitignore               ← Git 에 안 올릴 파일 (단계 7)
+│
+├── docs/                    ← 모든 문서
+│   ├── CLAUDE.md            ← AI agent 운영 컨텍스트 (베이스)
+│   ├── index.md             ← docs 폴더 인덱스 (어디 뭐가 있는지)
+│   ├── task.md              ← 진행 중 업무 — big + sub (단계 4)
+│   │
+│   ├── history/             ← 시간 흐름 기록
+│   │   ├── task-archive.md  ← 완료 task 이관 (단계 5)
+│   │   ├── incident.md      ← 문제·오류 기록 (단계 6)
+│   │   └── retrospective.md ← 시즌 회고 (단계 11)
+│   │
+│   ├── design/              ← 설계
+│   │   └── architecture.md  ← 폴더·모듈·데이터 흐름 (단계 2)
+│   │
+│   ├── research/            ← 조사·요구사항
+│   │   ├── plan.md          ← 기획서 (단계 1)
+│   │   └── feedback.md      ← 외부 피드백 (단계 10)
+│   │
+│   ├── rules/               ← 규칙·맥락
+│   │   ├── rules.md         ← AI 작업 규칙 (단계 3)
+│   │   └── context.md       ← 프로젝트 현재 상태 (매 단계 갱신)
+│   │
+│   └── setup/               ← 환경·배포
+│       ├── installation.md  ← 환경 설치 절차 (단계 2)
+│       ├── git-convention.md ← 커밋 컨벤션 (단계 7)
+│       ├── test-checklist.md ← 테스트 체크리스트 (단계 8)
+│       └── deploy.md        ← 배포 절차 (단계 9)
+│
+└── (코드)                    ← src/, app/, public/ 등 프로젝트 형태에 맞게</code></pre>
+<blockquote>
+<p>💡 <strong>위 구조는 예시입니다.</strong> 본인 프로젝트에 더 맞는
+구조가 있다면 자유롭게 변경하세요. 단, 11단계 산출물은 어떤 형태로든
+반드시 기록.</p>
+</blockquote>
+<blockquote>
+<p>⚠️ <strong>한글 파일·폴더명은 가급적 피하세요.</strong> 일부
+도구·OS·CLI 환경에서 오류 발생 가능합니다. (<code>기획서.md</code> →
+<code>plan.md</code>)</p>
+</blockquote>
+<h2 id="폴더파일-역할-명시">폴더·파일 역할 명시</h2>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>프로젝트 한 줄 소개 + 실행 방법. GitHub 첫 화면에 노출</td>
+</tr>
+<tr>
+<td><code>docs/CLAUDE.md</code></td>
+<td>AI agent 가 항상 참조할 베이스 컨텍스트</td>
+</tr>
+<tr>
+<td><code>docs/index.md</code></td>
+<td>docs 폴더 안의 문서 카탈로그</td>
+</tr>
+<tr>
+<td><code>docs/task.md</code></td>
+<td>진행 중 업무 (big + sub 구조)</td>
+</tr>
+<tr>
+<td><code>docs/history/</code></td>
+<td>시간 흐름 기록 (완료 task / 문제 / 회고)</td>
+</tr>
+<tr>
+<td><code>docs/design/</code></td>
+<td>아키텍처·설계 문서</td>
+</tr>
+<tr>
+<td><code>docs/research/</code></td>
+<td>기획서·외부 피드백 등 조사·요구사항</td>
+</tr>
+<tr>
+<td><code>docs/rules/</code></td>
+<td>AI 에게 줄 규칙·현재 맥락</td>
+</tr>
+<tr>
+<td><code>docs/setup/</code></td>
+<td>환경 설치·Git·테스트·배포 절차</td>
+</tr>
+</tbody>
+</table>
+<h2 id="예시-프롬프트">예시 프롬프트</h2>
+<pre><code>이 프로젝트 폴더에 docs/ 구조를 잡아줘.
+
+docs/ 안에:
+- CLAUDE.md (빈 파일)
+- index.md (빈 파일)
+- task.md (빈 파일)
+- history/, design/, research/, rules/, setup/ (5개 폴더)
+
+각 폴더에 .gitkeep 파일 하나씩 넣어줘.
+모든 파일·폴더명은 영어 소문자로.</code></pre>
+<h2 id="산출">산출</h2>
+<p>📦 폴더 구조 + agent 레퍼런스 파일</p>
+<h2 id="함정">함정</h2>
+<ul>
+<li>문서 폴더 안 만들고 코드부터 시작 → 정리 안 됨, AI 가 맥락 못
+잡음</li>
+<li>모든 문서를 docs/ 평면에 두기 → 카테고리 없이 늘면 찾기 어려움</li>
+<li>한글 파일명 사용 → 일부 도구·OS 에서 오류</li>
+</ul>
+<hr />
+<h1 id="단계-1-기획">단계 1 — 기획</h1>
+<blockquote>
+<p><strong>“무엇을 왜 만들지, 누구를 위해, 어떤 자료로, 어떤 기술로
+만들지 정한다.”</strong></p>
+</blockquote>
+<h2 id="작업-항목-5가지">작업 항목 (5가지)</h2>
+<ol type="1">
+<li><strong>목적</strong> — 왜 만드나</li>
+<li><strong>사용자</strong> — 누구를 위해</li>
+<li><strong>시장 조사</strong> — 비슷한 서비스 + 차별점</li>
+<li><strong>자료(데이터) 조사</strong> — 어디서 수집, 어떻게 보관</li>
+<li><strong>기술 선택</strong> — 언어 / 프레임워크 / 인프라</li>
+</ol>
+<h2 id="산출-1">산출</h2>
+<p>📦 <code>docs/research/plan.md</code></p>
+<h2 id="작성-예시-퀀트">작성 예시 (퀀트)</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># plan.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. 목적</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>과거 주가 데이터를 수집해 AI 로 퀀트 시스템을 체험하게 함.</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. 사용자</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>주식과 AI 에 관심 있는 개인 학습자.</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. 시장 조사</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>키움 영웅문, 한투 mPOP 에 유사 기능 있음.</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>차별점: AI 해석 자동 생성, 무료, 단순 UI.</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 자료 조사</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>데이터 수집: yfinance 라이브러리 (무료, 일·분봉).</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>보관: SQLite 로컬 DB.</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. 기술 선택</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>백엔드: Python 3.11 + FastAPI.</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>프론트: Next.js + Tailwind.</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>배포: Vercel.</span></code></pre></div>
+<h2 id="예시-프롬프트-1">예시 프롬프트</h2>
+<pre><code>docs/research/plan.md 를 작성하고 싶어.
+주제는 &#39;과거 주가 데이터를 수집해 AI 로
+퀀트 시스템을 체험하는 웹 서비스&#39;.
+
+다음 5가지 항목을 채워줘:
+1. 목적
+2. 사용자
+3. 시장 조사 (유사 서비스 + 차별점)
+4. 자료 조사 (데이터 출처 + 보관 방식)
+5. 기술 선택 (언어 / 프레임워크 / 인프라)
+
+각 항목 5줄 이내. 추측 말고 모르는 건 [확인 필요] 표시.</code></pre>
+<h2 id="함정-1">함정</h2>
+<ul>
+<li>“<strong>~같은 거</strong>” 들어간 한 줄 → 너무 큰 덩어리</li>
+<li>시장 조사 안 함 → 이미 존재하는 걸 다시 만듦</li>
+<li>기술을 너무 많이 고름 → 학습 곡선만 가파르고 진척 없음</li>
+</ul>
+<hr />
+<h1 id="단계-2-환경-준비">단계 2 — 환경 준비</h1>
+<blockquote>
+<p><strong>“기획 기반 아키텍처 → 프로그램 설치 → Hello
+World.”</strong></p>
+</blockquote>
+<h2 id="작업-1">작업</h2>
+<ol type="1">
+<li><strong><code>docs/design/architecture.md</code></strong> — 폴더
+구조 그림 + 모듈 역할 + 데이터 흐름</li>
+<li><strong>필요한 프로그램 설치</strong> — 아키텍처에서 정한
+언어·프레임워크</li>
+<li><strong><code>docs/setup/installation.md</code></strong> — 설치
+과정·버전 기록 (재현용, mac/win 분기)</li>
+<li><strong>Hello World</strong> — 가장 단순한 형태로 한 번 띄움</li>
+</ol>
+<h2 id="산출-2">산출</h2>
+<p>📦 <code>docs/design/architecture.md</code> +
+<code>docs/setup/installation.md</code> + Hello World 동작</p>
+<h2 id="예시-프롬프트-2">예시 프롬프트</h2>
+<pre><code>@docs/research/plan.md 보고 docs/design/architecture.md 를 작성해줘.
+
+다음 포함:
+- 폴더 구조 (트리 형식)
+- 모듈별 역할
+- 데이터 흐름 (입력 → 처리 → 출력)
+- 외부 의존성 (라이브러리·API)
+
+기획서에 정한 기술 스택만 사용. 추가 라이브러리 제안 X.</code></pre>
+<pre><code>@docs/design/architecture.md 기반으로 환경 설치 방법을
+docs/setup/installation.md 에 정리해줘.
+
+mac 과 windows 둘 다 다뤄.
+실행 명령어는 코드 블록으로.
+설치 후 &#39;Hello, Quant!&#39; 가 출력되는 가장 단순한 진입점도 알려줘.</code></pre>
+<h2 id="함정-2">함정</h2>
+<ul>
+<li>아키텍처 안 그리고 설치만 함 → 나중에 폴더 어디가 뭔지 까먹음</li>
+<li>모든 도구 다 깔려고 함 → 다음 단계 못 감</li>
+<li>Hello World 건너뜀 → 환경이 진짜 동작하는지 확인 안 됨</li>
+</ul>
+<hr />
+<h1 id="단계-3-ai-작업-규칙-정의">단계 3 — AI 작업 규칙 정의</h1>
+<blockquote>
+<p><strong>“AI 가 매번 다른 결과 안 내도록, 규칙을
+적어둔다.”</strong></p>
+</blockquote>
+<h2 id="작업-2">작업</h2>
+<ol type="1">
+<li><strong><code>docs/rules/rules.md</code></strong> — 본인 프로젝트의
+코딩·작업 규칙</li>
+<li><strong><code>docs/rules/context.md</code></strong> — 본인
+프로젝트의 현재 상태</li>
+<li><strong>agent 레퍼런스 파일</strong> (도구별 형식)</li>
+</ol>
+<h2 id="산출-3">산출</h2>
+<p>📦 <code>docs/rules/rules.md</code> +
+<code>docs/rules/context.md</code></p>
+<h2 id="작성-예시-rules.md">작성 예시 (rules.md)</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># rules.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 코드 규칙</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Python 3.11 사용</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>들여쓰기 4 space</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>함수명 snake_case, 클래스명 PascalCase</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>주석은 한국어 OK, 변수·함수명은 영어</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## 라이브러리 제한</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>데이터 수집: yfinance 만 사용</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>DB: SQLite (sqlalchemy)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>API: FastAPI</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## 폴더 구조</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>/app/api/      — 엔드포인트</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>/app/services/ — 비즈니스 로직</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>/app/models/   — DB 모델</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## 작성 방식</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>한 함수는 한 가지만</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>외부 API 호출은 try-except</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>중요한 결정은 context.md 에 기록</span></code></pre></div>
+<h2 id="예시-프롬프트-3">예시 프롬프트</h2>
+<pre><code>@docs/research/plan.md @docs/design/architecture.md 보고
+docs/rules/rules.md 초안을 작성해줘.
+
+카테고리:
+1. 코드 규칙 (스타일, 들여쓰기, 명명)
+2. 라이브러리 제한
+3. 폴더 구조 원칙
+4. 작성 방식 (함수 크기, 에러 처리, 주석)
+
+각 카테고리 5줄 이내. 너무 많이 적으면 AI 가 못 따라간다.</code></pre>
+<pre><code>docs/rules/context.md 를 만들어줘. 처음이라 비어있는 상태.
+
+다음 5개 섹션 헤더만 있는 템플릿:
+- 무슨 작업을 했는지
+- 어떻게 만들었는지
+- 왜 그렇게 만들었는지 (중요한 결정만)
+- 다음에 뭘 할지
+- 해결 못한 문제
+
+각 단계 끝날 때마다 내가 직접 갱신할 거야.</code></pre>
+<h2 id="함정-3">함정</h2>
+<ul>
+<li>rules.md 안 만들고 시킴 → AI 가 매번 다른 라이브러리·스타일</li>
+<li>rules 가 너무 많음 → AI 가 못 따름. 핵심만 10~20줄</li>
+<li>context.md 갱신 안 함 → 새 대화 시 AI 가 맥락 모름</li>
+</ul>
+<hr />
+<h1 id="단계-4-업무-프로세스-분해">단계 4 — 업무 프로세스 분해 ⭐</h1>
+<blockquote>
+<p><strong>“AI 가 한 번에 못 만들도록, 업무를 잘게 나눈다.”</strong> —
+통제권의 핵심.</p>
+</blockquote>
+<h2 id="작업-3">작업</h2>
+<ol type="1">
+<li><strong>큰 기능을 big task 단위로 정의</strong> — “메인 페이지
+구현”, “백엔드 API” 같은 모듈/기능 단위</li>
+<li><strong>각 big task 안에 sub-task 1-1, 1-2, … 형식</strong>으로
+분해</li>
+<li><strong>sub-task 는 30분~1시간 안에 완성 가능한 크기</strong></li>
+<li><strong>각 task 에 검수 기준</strong> (“이게 되면 완료”)</li>
+<li><strong><code>docs/task.md</code> 에 정리</strong> — 진행 상태 (✅
+완료 / 🔄 진행 중 / ⏳ 대기)</li>
+</ol>
+<h2 id="task.md-구조-big-task-sub-task">task.md 구조 (big task +
+sub-task)</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># task.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## TASK 1. 메인 페이지 구현</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>검수: 브라우저에 메인 페이지가 정상 표시되고 입력 동작</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>상태: 🔄 진행 중</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 1-1. HTML 기본 구조           ✅ 완료</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 1-2. 입력창 + 버튼 배치       ✅ 완료</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 1-3. 입력값 검증 (6자리 숫자) 🔄 진행 중</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 1-4. 결과 표시 영역           ⏳ 대기</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## TASK 2. 백엔드 API</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>검수: /api/stocks/{code} 호출 시 JSON 반환</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>상태: ⏳ 대기</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 2-1. yfinance 연동 함수</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 2-2. /api/stocks/{code} 엔드포인트</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 2-3. 에러 처리 (404, 500)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## TASK 3. 차트 표시</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>검수: 30일치 일봉이 차트로 그려짐</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>상태: ⏳ 대기</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 3-1. Chart.js 설치 + 기본 차트</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 3-2. API 응답 → 차트 데이터 매핑</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>TASK 3-3. 분봉/일봉 토글</span></code></pre></div>
+<h2 id="예시-프롬프트-4">예시 프롬프트</h2>
+<pre><code>@docs/research/plan.md @docs/design/architecture.md 보고
+docs/task.md 에 업무 분해를 작성해줘.
+
+구조:
+- 큰 task (TASK N) — 기능/모듈 단위
+- 그 안에 sub-task (TASK N-M) — 30분~1시간 단위
+- 각 task 에 &#39;검수: ...&#39; 형식으로 완료 기준 명시
+- 의존성 있으면 &#39;TASK N-M 선행 필요&#39; 적기
+
+❌ 절대 한 번에 다 만들지 마.
+한 번에 한 sub-task 만. 다음 시킬 때까지 기다려.</code></pre>
+<h2 id="산출-4">산출</h2>
+<p>📦 <code>docs/task.md</code></p>
+<h2 id="함정-4">함정</h2>
+<ul>
+<li>“<strong>전체 프로젝트 다 만들어줘</strong>” → AI 가 마음대로 결정.
+한 번 엇나가면 되돌리기 어려움</li>
+<li>big task 만 있고 sub-task 없음 → AI 가 한 번에 만듦, 검토 불가</li>
+<li>검수 기준 없음 → 완료된 건지 본인도 모름</li>
+</ul>
+<hr />
+<h1 id="단계-5-구현-단계별-진행">단계 5 — 구현 (단계별 진행)</h1>
+<blockquote>
+<p><strong>“task.md 의 sub-task 를 1개씩 처리. 시키고, 받고, 검증, 기록,
+이관.”</strong></p>
+</blockquote>
+<h2 id="작업-사이클-sub-task-1개당">작업 사이클 (sub-task 1개당)</h2>
+<ol type="1">
+<li><strong>AI 에게 요청</strong> — “TASK N-M: ___ 작성해줘. rules.md /
+context.md 참고.”</li>
+<li><strong>AI 답변 검토</strong> — 코드 읽기, 동작 확인, 의도 일치
+확인</li>
+<li><strong>수정 요청</strong> (필요시)</li>
+<li><strong>결과 적용</strong> — 본인이 직접 파일에 반영 (또는 agent 가
+적용 후 검토)</li>
+<li><strong><code>docs/task.md</code> 상태</strong> — 해당 sub-task
+✅로</li>
+<li><strong><code>docs/history/task-archive.md</code> 에 이관</strong> —
+완료 sub-task 의 결과·결정 한 줄</li>
+<li><strong><code>docs/rules/context.md</code> 갱신</strong> — 다음 호출
+때 맥락 유지용</li>
+</ol>
+<h2 id="산출-5">산출</h2>
+<p>📦 동작하는 기능 + <code>task-archive.md</code> 한 줄 +
+<code>context.md</code> 갱신</p>
+<h2 id="task-archive.md-예시">task-archive.md 예시</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># task-archive.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-05-13 · TASK 1-1 HTML 기본 구조</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>결과: 메인 페이지 HTML 골격. 헤더·메인·푸터 영역 분리.</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>결정: Tailwind 기본만 사용 (단순화)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-05-13 · TASK 1-2 입력창 + 버튼 배치</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>결과: 종목 코드 input + 조회 버튼 배치 완료.</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>메모: 모바일 화면에서도 깨지지 않게 max-width 설정.</span></code></pre></div>
+<h2 id="예시-프롬프트-5">예시 프롬프트</h2>
+<pre><code>TASK 1-3 만 작성해줘.
+
+@docs/rules/rules.md @docs/rules/context.md
+@docs/design/architecture.md 참고.
+
+요구사항:
+- 입력창의 값을 정규식으로 검증 (6자리 숫자)
+- 검증 실패 시 빨간 테두리 + 에러 메시지
+- 검증 성공 시 조회 버튼 활성화
+
+다른 task 는 절대 손대지 마. TASK 1-3 만.</code></pre>
+<pre><code>TASK 1-3 완료. docs/history/task-archive.md 에 한 줄 추가해줘.
+
+형식:
+## YYYY-MM-DD · TASK 1-3 [한 줄 요약]
+- 결과: ...
+- 결정: ... (있으면)
+
+오늘 날짜: 2026-05-13
+요약: 입력값 정규식 검증 추가
+결과: 6자리 숫자만 통과, 에러 메시지 빨간색
+결정: 정규식은 ^\d{6}$ 사용</code></pre>
+<h2 id="함정-5">함정</h2>
+<ul>
+<li>검토 안 하고 다음 task 로 넘어감 → 누적되면 어디서 틀렸는지 못
+찾음</li>
+<li>AI 가 rules 무시하고 만들어도 그냥 받음 → 일관성 깨짐</li>
+<li>task-archive 안 적음 → 한 달 뒤 본인이 뭘 했는지 모름</li>
+</ul>
+<hr />
+<h1 id="단계-6-트러블슈팅">단계 6 — 트러블슈팅</h1>
+<blockquote>
+<p><strong>“막혔을 때 빠져나오는 패턴. 해결도 문서화.”</strong></p>
+</blockquote>
+<h2 id="작업-4">작업</h2>
+<ol type="1">
+<li><strong>오류 메시지 통째</strong>로 복사 (일부만 X)</li>
+<li><strong>관련 코드</strong>도 함께</li>
+<li><strong>이미 시도한 것</strong>도 같이 적기</li>
+<li><strong>AI 에게 던지기</strong></li>
+</ol>
+<h2 id="던지는-형식-예시">던지는 형식 예시</h2>
+<pre><code>다음 에러가 났습니다. 코드와 함께 보여드립니다.
+
+[전체 에러 메시지 통째로 붙여넣기]
+
+[관련 코드 통째로 붙여넣기]
+
+이미 시도한 것:
+- requirements.txt 다시 install 했음
+- 가상환경 재생성 했음
+- 파이썬 버전 확인했음 (3.11.5)
+
+원인이 뭐고 어떻게 고쳐야 하나요?</code></pre>
+<h2 id="해결-후">해결 후</h2>
+<ul>
+<li><strong><code>docs/history/incident.md</code> 에 기록</strong> —
+“어떤 오류 / 원인 / 해결법 / 메모”</li>
+<li>같은 오류 재발 시 즉시 참조</li>
+</ul>
+<h2 id="incident.md-예시">incident.md 예시</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># incident.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-05-13 · ModuleNotFoundError: No module named &#39;yfinance&#39;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>원인: 가상환경 활성화 안 한 상태로 실행</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>해결: source venv/bin/activate 후 다시 실행</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>메모: VSCode 터미널 새로 열 때마다 활성화 필요</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-05-15 · CORS 에러 (프론트→백엔드)</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>원인: FastAPI 에 CORS 미들웨어 안 붙임</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>해결: from fastapi.middleware.cors import CORSMiddleware 추가</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>코드 참고: app/main.py</span></code></pre></div>
+<h2 id="산출-6">산출</h2>
+<p>📦 해결된 코드 + <code>docs/history/incident.md</code> 항목 1건</p>
+<h2 id="예시-프롬프트-6">예시 프롬프트</h2>
+<pre><code>이 에러 해결한 방법을 docs/history/incident.md 에 추가해줘.
+
+형식:
+## YYYY-MM-DD · [에러 한 줄 요약]
+- 원인: ...
+- 해결: ...
+- 메모: ... (재발 방지용)
+
+오늘 날짜: 2026-05-13
+에러: ModuleNotFoundError: No module named &#39;yfinance&#39;
+원인: 가상환경 활성화 안 함
+해결: source venv/bin/activate</code></pre>
+<h2 id="함정-6">함정</h2>
+<ul>
+<li>“에러 났어요, ‘Cannot read property’ 떠요” → 정보 부족, AI 도 정확한
+답 못 줌</li>
+<li>오류 해결만 하고 기록 안 함 → 같은 오류 재발 시 또 헤맴</li>
+</ul>
+<hr />
+<h1 id="단계-7-버전-관리-git-github">단계 7 — 버전 관리 (Git /
+GitHub)</h1>
+<blockquote>
+<p><strong>“코드 안전하게 보관 + 인터넷에 공개.”</strong></p>
+</blockquote>
+<h2 id="작업-5">작업</h2>
+<ol type="1">
+<li><strong><code>git init</code></strong> — 프로젝트 폴더에 Git
+시작</li>
+<li><strong><code>.gitignore</code> 작성</strong> — <code>.env</code>,
+<code>node_modules/</code>, <code>__pycache__/</code> 등</li>
+<li><strong>커밋 컨벤션</strong> —
+<code>docs/setup/git-convention.md</code> 에 정리</li>
+<li><strong>TASK 단위로 커밋</strong> — 1 sub-task = 1 commit</li>
+<li><strong>GitHub 가입</strong> + 저장소 생성 + push</li>
+<li><strong><code>README.md</code> 작성</strong></li>
+</ol>
+<h2 id="산출-7">산출</h2>
+<p>📦 GitHub 공개 저장소 URL + <code>README.md</code> +
+<code>.gitignore</code> + <code>docs/setup/git-convention.md</code></p>
+<h2 id="gitignore-예시">.gitignore 예시</h2>
+<pre><code># 비밀
+.env
+*.pem
+*.key
+
+# 의존성
+node_modules/
+__pycache__/
+*.pyc
+venv/
+
+# OS / 에디터
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 빌드 결과
+dist/
+build/
+*.log</code></pre>
+<h2 id="예시-프롬프트-7">예시 프롬프트</h2>
+<pre><code>이 Python + Next.js 프로젝트의 .gitignore 를 만들어줘.
+.env, 가상환경, node_modules, OS 파일, 빌드 결과 모두 포함.</code></pre>
+<pre><code>docs/setup/git-convention.md 를 작성해줘.
+
+다룰 내용:
+- 커밋 메시지 형식 (feat:, fix:, docs:, refactor:, chore:)
+- 커밋 단위 원칙 (1 sub-task = 1 commit)
+- 푸시 전 검토 사항 (.env 들어갔는지 확인 등)
+
+5분 만에 읽을 수 있는 분량.</code></pre>
+<h2 id="함정-7">함정</h2>
+<ul>
+<li><code>.env</code> 같은 비밀 파일을 GitHub 에 올림 → API 키 유출.
+즉시 키 재발급</li>
+<li>커밋 메시지가 “수정”, “ㅇㅇ” → 한 달 뒤 본인도 못 알아봄</li>
+<li>한 커밋에 너무 많은 변경 → 추적 불가</li>
+</ul>
+<hr />
+<h1 id="단계-8-테스트">단계 8 — 테스트</h1>
+<blockquote>
+<p><strong>“배포 전, 본인이 직접 검수.”</strong></p>
+</blockquote>
+<h2 id="작업-6">작업</h2>
+<p>체크리스트 따라 직접 점검. 발견된 문제는 다시 단계 4(task)로 새
+sub-task 추가.</p>
+<h2 id="산출-8">산출</h2>
+<p>📦 <code>docs/setup/test-checklist.md</code> + 발견된 이슈 목록 (또는
+새 sub-task)</p>
+<h2 id="test-checklist.md-예시">test-checklist.md 예시</h2>
+<div class="sourceCode" id="cb21"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># test-checklist.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 기본 동작</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 정상 종목 코드 입력 → 차트 표시</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 6자리 아닌 입력 → 에러 메시지</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 빈 값 입력 → 친절한 안내</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 환경</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 새로고침 후에도 정상</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Chrome / Safari / Firefox 모두 동작</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 모바일 (375x667) 화면 깨지지 않음</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 네트워크 끊김 시 오류 메시지</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## 발견된 이슈</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>(있으면 적기, task 로 이관)</span></code></pre></div>
+<h2 id="예시-프롬프트-8">예시 프롬프트</h2>
+<pre><code>이 프로젝트의 test-checklist.md 를 docs/setup/ 에 만들어줘.
+
+@docs/research/plan.md @docs/design/architecture.md 참고해서
+이 프로젝트에 특화된 테스트 항목을 만들어. 일반론적 항목은 빼고.</code></pre>
+<h2 id="함정-8">함정</h2>
+<ul>
+<li>본인 컴퓨터에서만 테스트 → 다른 환경에서 깨짐</li>
+<li>정상 입력만 테스트 → 이상 입력에서 다 깨짐</li>
+<li>모바일 안 봄 → 사용자 절반 이상이 모바일</li>
+</ul>
+<hr />
+<h1 id="단계-9-배포">단계 9 — 배포</h1>
+<blockquote>
+<p><strong>“인터넷에 올려서 누구나 접근 가능하게.”</strong></p>
+</blockquote>
+<h2 id="작업-7">작업</h2>
+<ol type="1">
+<li><strong>배포 도구 선택</strong> — 기획에서 정한 인프라와 정합
+(Vercel / Render / Cloudflare Pages 등)</li>
+<li><strong><code>.env</code> 환경변수</strong> — 배포 도구의 환경변수
+기능 사용</li>
+<li><strong>도메인 확인</strong> — <code>프로젝트명.vercel.app</code>
+같은 무료 URL</li>
+<li><strong>배포 후 검증</strong> — 단계 8 테스트 다시</li>
+<li><strong><code>docs/setup/deploy.md</code> 작성</strong> — 배포
+절차·환경변수 기록</li>
+</ol>
+<h2 id="산출-9">산출</h2>
+<p>📦 배포 URL ⭐ + <code>docs/setup/deploy.md</code></p>
+<h2 id="deploy.md-예시">deploy.md 예시</h2>
+<div class="sourceCode" id="cb23"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># deploy.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 배포 환경</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>프론트: Vercel (Next.js 자동 감지)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>백엔드: Render (FastAPI Python)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>DB: Render 의 SQLite 영속 디스크</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 환경변수</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>DATABASE_URL  : SQLite 경로</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>FRONT_ORIGIN  : 프론트 URL (CORS 용)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 배포 절차</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>main 브랜치에 push</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Vercel · Render 자동 감지 → 빌드</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>배포 URL 확인 (https://quant-study.vercel.app)</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>test-checklist.md 다시 (배포 환경에서)</span></code></pre></div>
+<h2 id="예시-프롬프트-9">예시 프롬프트</h2>
+<pre><code>이 프로젝트를 Vercel 에 배포하는 절차를 docs/setup/deploy.md 에 정리해줘.
+
+@docs/design/architecture.md @docs/research/plan.md 참고.
+
+포함:
+- 배포 환경 (어디 어떻게 분리)
+- 필요한 환경변수 목록 + 설명
+- 배포 절차 (단계별)
+- 검증 방법
+
+내가 따라할 수 있는 수준으로 자세히.</code></pre>
+<h2 id="함정-9">함정</h2>
+<ul>
+<li>로컬에서만 작동, 배포하면 깨짐 (대부분 환경변수 문제)</li>
+<li>API 키를 코드에 직접 적었다가 GitHub 에 올려서 유출</li>
+<li>배포 후 안 검증 → 사용자가 처음 본 게 깨진 화면</li>
+</ul>
+<hr />
+<h1 id="단계-10-공유-피드백-루프">단계 10 — 공유 + 피드백 루프</h1>
+<blockquote>
+<p><strong>“만든 거 보여주고, 의견 받고, 개선.”</strong></p>
+</blockquote>
+<h2 id="작업-8">작업</h2>
+<ol type="1">
+<li><strong>URL 을 3~5명에게 공유</strong> (가족, 친구, 모임 동료)</li>
+<li>“써보고 좋은 점 / 이상한 점 말해줘” 부탁</li>
+<li><strong>피드백 수집</strong> —
+<code>docs/research/feedback.md</code></li>
+<li><strong>분류</strong> — 버그 / UX / 신기능</li>
+<li>우선순위 정해 <strong>다시 단계 4(task)</strong> 로 → 새 sub-task
+추가</li>
+<li>개선 후 재배포</li>
+</ol>
+<h2 id="산출-10">산출</h2>
+<p>📦 <code>docs/research/feedback.md</code> + 개선 1건 이상 적용</p>
+<h2 id="feedback.md-예시">feedback.md 예시</h2>
+<div class="sourceCode" id="cb25"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># feedback.md — 퀀트 체험 프로젝트</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-05-25 · 김OO (친구)</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>버그: 분봉 토글 시 데이터가 안 바뀜</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  → 분류: 버그 (P1)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  → task 추가: TASK 4-3 분봉 토글 데이터 갱신 수정</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>UX: 입력창이 너무 작음</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  → 분류: UX (P2)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  → task 추가: TASK 1-5 입력창 폰트·크기 키우기</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-05-26 · 가족</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>신기능: 종목 즐겨찾기</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  → 분류: 신기능 (P3, 다음 시즌)</span></code></pre></div>
+<h2 id="예시-프롬프트-10">예시 프롬프트</h2>
+<pre><code>피드백을 docs/research/feedback.md 에 추가해줘.
+
+오늘 날짜: 2026-05-25
+누구: 김OO (친구)
+받은 의견:
+1. 분봉 토글 클릭해도 차트가 안 바뀜
+2. 입력창이 너무 작음
+
+각각 버그/UX/신기능 분류 + 우선순위.
+P1·P2 는 docs/task.md 에 새 sub-task 로 추가.</code></pre>
+<h2 id="함정-10">함정</h2>
+<ul>
+<li>피드백 다 받아들임 → 끝없이 추가 개발</li>
+<li>안 좋은 피드백에 상처받음 → 사용자 입장 못 봄</li>
+</ul>
+<hr />
+<h1 id="단계-11-회고-다음-단계">단계 11 — 회고 + 다음 단계</h1>
+<blockquote>
+<p><strong>“한 단락 끝났으면 정리. 무엇을 배웠고 다음은
+무엇인지.”</strong></p>
+</blockquote>
+<h2 id="작업-9">작업</h2>
+<p>회고 항목 작성:</p>
+<ul>
+<li><strong>잘된 점</strong> 3가지</li>
+<li><strong>아쉬운 점</strong> 3가지</li>
+<li><strong>배운 것</strong> 3가지</li>
+<li><strong>다음 단계</strong> — 새 프로젝트 / 확장 / 잠시 쉼</li>
+</ul>
+<h2 id="산출-11">산출</h2>
+<p>📦 <code>docs/history/retrospective.md</code></p>
+<h2 id="retrospective.md-예시">retrospective.md 예시</h2>
+<div class="sourceCode" id="cb27"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># retrospective.md — 시즌 1</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 잘된 점</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>task.md 로 업무 분해 → AI 가 길 안 잃음</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>모든 단계를 docs/ 에 남겨서 한 달 뒤에도 맥락 복원 가능</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>친구 피드백 받고 즉시 1개 개선</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 아쉬운 점</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>단계 1 시장 조사 빈약</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>초반 커밋 메시지가 의미 없음</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>모바일 테스트 안 함</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 배운 것</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>rules.md 적어두면 AI 스타일 어긋남 거의 없음</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>환경변수 누락이 배포 실패의 80%</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>사용자 피드백은 빠를수록 가치 큼</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## 다음 단계</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>시즌 1 종료</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>시즌 2: AI 매수·매도 추천 정확도 개선</span></code></pre></div>
+<h2 id="예시-프롬프트-11">예시 프롬프트</h2>
+<pre><code>docs/history/retrospective.md 에 시즌 1 회고를 작성하고 싶어.
+구조만 잡아주고, 내용은 내가 채울게.
+
+다음 4개 섹션:
+- 잘된 점 (3가지)
+- 아쉬운 점 (3가지)
+- 배운 것 (3가지)
+- 다음 단계
+
+각 섹션에 빈 불릿 3개씩 만들어주고,
+@docs/history/task-archive.md @docs/history/incident.md
+@docs/research/feedback.md 보고 회고 시드(질문) 5개만 제안해줘.</code></pre>
+<h2 id="함정-11">함정</h2>
+<ul>
+<li>회고 안 함 → 다음 프로젝트에서 같은 실수 반복</li>
+<li>좋은 점만 적음 → 개선 기회 놓침</li>
+</ul>
+<hr />
+<h1 id="모임에서의-사용">모임에서의 사용</h1>
+<h2 id="회차별-매핑-예시">회차별 매핑 (예시)</h2>
+<table>
+<thead>
+<tr>
+<th>회차</th>
+<th>다루는 단계</th>
+<th>권장 레벨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (온보딩)</td>
+<td>0~11 전체 개요 + 단계 1 기획 워크숍</td>
+<td>전체</td>
+</tr>
+<tr>
+<td>2</td>
+<td>단계 0~2 (셋업, 환경, Hello World)</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>단계 3 (rules / context)</td>
+<td>L1+L2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>단계 4 (task 분해) ⭐</td>
+<td>L1+L2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>단계 5 (구현 사이클)</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>단계 6 (트러블슈팅)</td>
+<td>부수</td>
+</tr>
+<tr>
+<td>7</td>
+<td>단계 7 (Git/GitHub)</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>단계 8~9 (테스트 + 배포)</td>
+<td>L2+L3</td>
+</tr>
+<tr>
+<td>9</td>
+<td>단계 10 (피드백 루프)</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>단계 11 (회고) + 시즌 2 기획</td>
+<td>전체</td>
+</tr>
+</tbody>
+</table>
+<p>→ 바이브코더는 본인 레벨·관심에 맞는 회차 선택 출석.</p>
+<h2 id="바이브코더가-모임-끝에-갖는-것">바이브코더가 모임 끝에 갖는
+것</h2>
+<ul>
+<li><strong>코드 + 12개 문서</strong> (<code>docs/</code> 폴더)</li>
+<li><strong>GitHub 공개 저장소 URL</strong></li>
+<li><strong>Vercel 배포 URL</strong> ⭐</li>
+<li><strong>외부 피드백 1건 이상</strong></li>
+<li><strong>회고 문서</strong></li>
+</ul>
+<p>= <strong>진짜 프로젝트 형태로 1개 완성.</strong></p>
+<h2 id="모임원-배포용-자료">모임원 배포용 자료</h2>
+<ul>
+<li><code>sample_project_structure.txt</code> — 위 폴더 구조 + 각 파일
+샘플 내용을 정리한 단일 텍스트 파일. 본인 프로젝트 시작 시 참조용.</li>
+</ul>
+</body>
+</html>
